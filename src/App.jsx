@@ -5,13 +5,14 @@ import { icono } from './utils'
 import Resumen from './components/Resumen'
 import AreaView from './components/AreaView'
 import Retiros from './components/Retiros'
+import MapaKraal from './components/MapaKraal'
 import ItemForm from './components/ItemForm'
 import RetiroForm from './components/RetiroForm'
 import DevolucionForm from './components/DevolucionForm'
 
 export default function App() {
   const { data, setData, error, cargando, refrescar } = useInventario()
-  const [vista, setVista] = useState('resumen') // 'resumen' | 'retiros' | nombre de hoja
+  const [vista, setVista] = useState('resumen') // 'resumen' | 'retiros' | 'mapa' | nombre de hoja
   const [modal, setModal] = useState(null)
 
   const areas = data?.areas || []
@@ -20,6 +21,7 @@ export default function App() {
     { key: 'resumen', label: '🏕️ Resumen' },
     ...areas.map((a) => ({ key: a.hoja, label: `${icono(a.hoja)} ${a.hoja}` })),
     { key: 'retiros', label: '📋 Retiros' },
+    { key: 'mapa', label: '🗺️ Mapa' },
   ]
 
   const onGuardado = (nuevo) => { setData(nuevo); setModal(null) }
@@ -65,6 +67,8 @@ export default function App() {
           <div className="loading">Cargando inventario…</div>
         ) : area ? (
           <AreaView key={area.hoja} area={area} data={data} setData={setData} {...acciones} />
+        ) : vista === 'mapa' ? (
+          <MapaKraal data={data} onArea={setVista} />
         ) : vista === 'retiros' ? (
           <Retiros data={data} {...acciones} />
         ) : (

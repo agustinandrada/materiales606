@@ -10,6 +10,8 @@ usando la planilla de Google **"Materiales del 606"** como base de datos.
   marcar el área como revisada hoy.
 - Retiros: registrar quién se lleva qué (queda en la hoja `Retiros` y los elementos elegidos pasan a "fuera del Kraal")
   y registrar la devolución (vuelven al Kraal).
+- Mapa del Kraal: el plano de ubicaciones de la hoja INICIO, con las referencias 01–09 y acceso directo a cada área.
+  Está copiado a mano en `src/components/MapaKraal.jsx`: si se cambia el dibujo en la planilla, hay que actualizarlo ahí.
 - Los datos se leen de la planilla cada 15 segundos y al volver a la pestaña. Lo que se edita a mano en la planilla
   también aparece en la app.
 

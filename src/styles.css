@@ -182,3 +182,15 @@ label.check input, .check-row input { width: auto; }
   .filters-area { grid-template-columns: 1fr; }
   .form .row { grid-template-columns: 1fr; }
 }
+
+/* Mapa del Kraal */
+.mapa-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.mapa { display: block; width: 100%; min-width: 860px; height: auto; font-family: Arial, Helvetica, sans-serif; }
+.mapa-caja.num { cursor: pointer; }
+.mapa-caja.num:hover rect { fill: #f9cb9c; }
+.mapa-caja.activa rect { fill: #f6b26b; stroke: #b45f06; stroke-width: 4; }
+.mapa-ref { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+.mapa-ref li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border-radius: 8px; font-size: 14px; }
+.mapa-ref li.activa { background: color-mix(in srgb, var(--warn) 15%, transparent); }
+.mapa-num { min-width: 34px; padding: 4px 6px; border-radius: 6px; border: 1px solid #000; background: #fce5cd; color: #1e1e1e; font-weight: 700; }
+.mapa-ref li.activa .mapa-num { background: #f6b26b; }
